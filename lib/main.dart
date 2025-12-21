@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:uniqlo/Model/recipe.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:uniqlo/model/recipe.dart';
+import 'package:uniqlo/recipe detail.dart';
 
 void main() {
   runApp(const UniqloApp());
@@ -11,50 +13,54 @@ class UniqloApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Uniqlo Shop',
       theme: ThemeData(
-        appBarTheme: const AppBarTheme(
-          centerTitle: true,
-        ),
+        textTheme: GoogleFonts.oswaldTextTheme(),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+        appBarTheme: const AppBarTheme(centerTitle: true),
       ),
-      home: const MyHomePage(title: 'Recipe Calculator'),
+      home: const MyHomePage(title: 'Uniqlo Shop'),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
+class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key, required this.title});
-
   final String title;
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 33, 29, 113),
-        title: Text(widget.title),
+        title: Text(title),
+        backgroundColor: Colors.indigo,
       ),
       body: ListView.builder(
         itemCount: Recipe.samples.length,
-        itemBuilder: (BuildContext context, int index) {
-          return buildRecipeCard(Recipe.samples[index]);
+        itemBuilder: (context, index) {
+          final recipe = Recipe.samples[index];
+          return Card(
+            margin: const EdgeInsets.all(8),
+            child: ListTile(
+              leading: Image.asset(
+                recipe.imgUrl,
+                width: 60,
+                fit: BoxFit.cover,
+              ),
+              title: Text(recipe.imgTitle),
+              subtitle: Text('฿${recipe.price.toStringAsFixed(0)}'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RecipeDetail(recipe: recipe),
+                  ),
+                );
+              },
+            ),
+          );
         },
-      ),
-    );
-  }
-
-  Widget buildRecipeCard(Recipe recipe) {
-    return Card(
-      child: Column(
-        children: <Widget>[
-          Image.asset(recipe.imgUrl),
-          Text(recipe.imgTitle),
-        ],
       ),
     );
   }
